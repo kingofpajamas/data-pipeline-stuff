@@ -1,0 +1,157 @@
+[2026-06-10T09:20:46.807+0000] {logging_mixin.py:188} INFO - Changing /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform permission to 509
+[2026-06-10T09:20:46.808+0000] {logging_mixin.py:188} INFO - Failed to change /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform permission to 509: [Errno 1] Operation not permitted: '/opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform'
+[2026-06-10T09:20:46.879+0000] {logging_mixin.py:188} INFO - Changing /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform permission to 509
+[2026-06-10T09:20:46.880+0000] {logging_mixin.py:188} INFO - Failed to change /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform permission to 509: [Errno 1] Operation not permitted: '/opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform'
+[2026-06-10T09:20:46.905+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: indonesian_news_pipeline.spark_transform scheduled__2026-06-09T02:00:00+00:00 [queued]>
+[2026-06-10T09:20:46.909+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: indonesian_news_pipeline.spark_transform scheduled__2026-06-09T02:00:00+00:00 [queued]>
+[2026-06-10T09:20:46.910+0000] {taskinstance.py:2170} INFO - Starting attempt 2 of 3
+[2026-06-10T09:20:46.947+0000] {taskinstance.py:2191} INFO - Executing <Task(SparkSubmitOperator): spark_transform> on 2026-06-09 02:00:00+00:00
+[2026-06-10T09:20:46.951+0000] {standard_task_runner.py:60} INFO - Started process 726 to run task
+[2026-06-10T09:20:46.954+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'indonesian_news_pipeline', 'spark_transform', 'scheduled__2026-06-09T02:00:00+00:00', '--job-id', '102', '--raw', '--subdir', 'DAGS_FOLDER/scrape_news_dag.py', '--cfg-path', '/tmp/tmpe8nvao9h']
+[2026-06-10T09:20:46.955+0000] {standard_task_runner.py:88} INFO - Job 102: Subtask spark_transform
+[2026-06-10T09:20:47.016+0000] {logging_mixin.py:188} INFO - Changing /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform permission to 509
+[2026-06-10T09:20:47.016+0000] {logging_mixin.py:188} INFO - Failed to change /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform permission to 509: [Errno 1] Operation not permitted: '/opt/***/logs/dag_id=indonesian_news_pipeline/run_id=scheduled__2026-06-09T02:00:00+00:00/task_id=spark_transform'
+[2026-06-10T09:20:47.024+0000] {task_command.py:423} INFO - Running <TaskInstance: indonesian_news_pipeline.spark_transform scheduled__2026-06-09T02:00:00+00:00 [running]> on host 6d31bd7a4262
+[2026-06-10T09:20:47.107+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='indonesian_news_pipeline' AIRFLOW_CTX_TASK_ID='spark_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-06-09T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-09T02:00:00+00:00'
+[2026-06-10T09:20:47.109+0000] {base.py:83} INFO - Using connection ID 'spark_default' for task execution.
+[2026-06-10T09:20:47.110+0000] {spark_submit.py:401} INFO - Spark-Submit cmd: spark-submit --master spark-master:7077 --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000 --conf spark.hadoop.fs.s3a.access.key=minioadmin --conf spark.hadoop.fs.s3a.secret.key=****** --conf spark.hadoop.fs.s3a.path.style.access=true --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 --name arrow-spark /opt/***/spark_jobs/transform_news.py --date 2026-06-09 --raw-bucket news-raw --curated-bucket news-curated
+[2026-06-10T09:20:48.126+0000] {spark_submit.py:571} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-06-10T09:20:48.174+0000] {spark_submit.py:571} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
+[2026-06-10T09:20:48.175+0000] {spark_submit.py:571} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
+[2026-06-10T09:20:48.178+0000] {spark_submit.py:571} INFO - org.apache.hadoop#hadoop-aws added as a dependency
+[2026-06-10T09:20:48.178+0000] {spark_submit.py:571} INFO - com.amazonaws#aws-java-sdk-bundle added as a dependency
+[2026-06-10T09:20:48.178+0000] {spark_submit.py:571} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-dda5a434-598a-4ccc-acf4-aa70de83d250;1.0
+[2026-06-10T09:20:48.179+0000] {spark_submit.py:571} INFO - confs: [default]
+[2026-06-10T09:20:48.286+0000] {spark_submit.py:571} INFO - found org.apache.hadoop#hadoop-aws;3.3.4 in central
+[2026-06-10T09:20:48.305+0000] {spark_submit.py:571} INFO - found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+[2026-06-10T09:20:48.322+0000] {spark_submit.py:571} INFO - found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+[2026-06-10T09:20:48.340+0000] {spark_submit.py:571} INFO - :: resolution report :: resolve 155ms :: artifacts dl 6ms
+[2026-06-10T09:20:48.340+0000] {spark_submit.py:571} INFO - :: modules in use:
+[2026-06-10T09:20:48.340+0000] {spark_submit.py:571} INFO - com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+[2026-06-10T09:20:48.341+0000] {spark_submit.py:571} INFO - org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+[2026-06-10T09:20:48.341+0000] {spark_submit.py:571} INFO - org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+[2026-06-10T09:20:48.341+0000] {spark_submit.py:571} INFO - ---------------------------------------------------------------------
+[2026-06-10T09:20:48.342+0000] {spark_submit.py:571} INFO - |                  |            modules            ||   artifacts   |
+[2026-06-10T09:20:48.342+0000] {spark_submit.py:571} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-06-10T09:20:48.342+0000] {spark_submit.py:571} INFO - ---------------------------------------------------------------------
+[2026-06-10T09:20:48.342+0000] {spark_submit.py:571} INFO - |      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+[2026-06-10T09:20:48.343+0000] {spark_submit.py:571} INFO - ---------------------------------------------------------------------
+[2026-06-10T09:20:48.344+0000] {spark_submit.py:571} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-dda5a434-598a-4ccc-acf4-aa70de83d250
+[2026-06-10T09:20:48.344+0000] {spark_submit.py:571} INFO - confs: [default]
+[2026-06-10T09:20:48.348+0000] {spark_submit.py:571} INFO - 0 artifacts copied, 3 already retrieved (0kB/4ms)
+[2026-06-10T09:20:48.462+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-06-10T09:20:49.101+0000] {spark_submit.py:571} INFO - 2026-06-10 09:20:49,100 [INFO] __main__ - Starting transformation for date=2026-06-09
+[2026-06-10T09:20:49.198+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Running Spark version 3.5.1
+[2026-06-10T09:20:49.198+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: OS info Linux, 6.6.114.1-microsoft-standard-WSL2, amd64
+[2026-06-10T09:20:49.198+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Java version 17.0.19
+[2026-06-10T09:20:49.213+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO ResourceUtils: ==============================================================
+[2026-06-10T09:20:49.214+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-06-10T09:20:49.214+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO ResourceUtils: ==============================================================
+[2026-06-10T09:20:49.214+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Submitted application: NewsTransformation
+[2026-06-10T09:20:49.228+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-06-10T09:20:49.233+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO ResourceProfile: Limiting resource is cpu
+[2026-06-10T09:20:49.233+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-06-10T09:20:49.266+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SecurityManager: Changing view acls to: ***
+[2026-06-10T09:20:49.267+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SecurityManager: Changing modify acls to: ***
+[2026-06-10T09:20:49.272+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SecurityManager: Changing view acls groups to:
+[2026-06-10T09:20:49.272+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SecurityManager: Changing modify acls groups to:
+[2026-06-10T09:20:49.273+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-06-10T09:20:49.408+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO Utils: Successfully started service 'sparkDriver' on port 37739.
+[2026-06-10T09:20:49.425+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkEnv: Registering MapOutputTracker
+[2026-06-10T09:20:49.456+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkEnv: Registering BlockManagerMaster
+[2026-06-10T09:20:49.466+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-06-10T09:20:49.466+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-06-10T09:20:49.468+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-06-10T09:20:49.480+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-9ad47582-56ef-4fb7-b697-9d640a8706f7
+[2026-06-10T09:20:49.488+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-06-10T09:20:49.497+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-06-10T09:20:49.570+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-06-10T09:20:49.606+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-06-10T09:20:49.629+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Added JAR file:///home/***/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://6d31bd7a4262:37739/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1781083249193
+[2026-06-10T09:20:49.629+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Added JAR file:///home/***/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://6d31bd7a4262:37739/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1781083249193
+[2026-06-10T09:20:49.629+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Added JAR file:///home/***/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://6d31bd7a4262:37739/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1781083249193
+[2026-06-10T09:20:49.631+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Added file file:///home/***/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://6d31bd7a4262:37739/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1781083249193
+[2026-06-10T09:20:49.631+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO Utils: Copying /home/***/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-f66a29e2-c882-4a8a-8f1d-f76b6a2521a7/userFiles-90c86bbc-59d6-47f6-a602-ec987b21fced/org.apache.hadoop_hadoop-aws-3.3.4.jar
+[2026-06-10T09:20:49.640+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Added file file:///home/***/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://6d31bd7a4262:37739/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1781083249193
+[2026-06-10T09:20:49.640+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO Utils: Copying /home/***/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-f66a29e2-c882-4a8a-8f1d-f76b6a2521a7/userFiles-90c86bbc-59d6-47f6-a602-ec987b21fced/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+[2026-06-10T09:20:49.972+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: Added file file:///home/***/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://6d31bd7a4262:37739/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1781083249193
+[2026-06-10T09:20:49.973+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO Utils: Copying /home/***/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-f66a29e2-c882-4a8a-8f1d-f76b6a2521a7/userFiles-90c86bbc-59d6-47f6-a602-ec987b21fced/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+[2026-06-10T09:20:49.986+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 ERROR SparkContext: Error initializing SparkContext.
+[2026-06-10T09:20:49.987+0000] {spark_submit.py:571} INFO - org.apache.spark.SparkException: Could not parse Master URL: 'spark-master:7077'
+[2026-06-10T09:20:49.987+0000] {spark_submit.py:571} INFO - at org.apache.spark.SparkContext$.org$apache$spark$SparkContext$$createTaskScheduler(SparkContext.scala:3199)
+[2026-06-10T09:20:49.987+0000] {spark_submit.py:571} INFO - at org.apache.spark.SparkContext.<init>(SparkContext.scala:582)
+[2026-06-10T09:20:49.987+0000] {spark_submit.py:571} INFO - at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+[2026-06-10T09:20:49.988+0000] {spark_submit.py:571} INFO - at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+[2026-06-10T09:20:49.988+0000] {spark_submit.py:571} INFO - at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+[2026-06-10T09:20:49.988+0000] {spark_submit.py:571} INFO - at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+[2026-06-10T09:20:49.988+0000] {spark_submit.py:571} INFO - at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+[2026-06-10T09:20:49.989+0000] {spark_submit.py:571} INFO - at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+[2026-06-10T09:20:49.989+0000] {spark_submit.py:571} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+[2026-06-10T09:20:49.989+0000] {spark_submit.py:571} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-06-10T09:20:49.990+0000] {spark_submit.py:571} INFO - at py4j.Gateway.invoke(Gateway.java:238)
+[2026-06-10T09:20:49.990+0000] {spark_submit.py:571} INFO - at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+[2026-06-10T09:20:49.991+0000] {spark_submit.py:571} INFO - at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+[2026-06-10T09:20:49.991+0000] {spark_submit.py:571} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-06-10T09:20:49.991+0000] {spark_submit.py:571} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-06-10T09:20:49.991+0000] {spark_submit.py:571} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-06-10T09:20:49.992+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-06-10T09:20:49.994+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:49 INFO SparkUI: Stopped Spark web UI at http://6d31bd7a4262:4040
+[2026-06-10T09:20:50.003+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-06-10T09:20:50.011+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO MemoryStore: MemoryStore cleared
+[2026-06-10T09:20:50.012+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO BlockManager: BlockManager stopped
+[2026-06-10T09:20:50.018+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-06-10T09:20:50.018+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 WARN MetricsSystem: Stopping a MetricsSystem that is not running
+[2026-06-10T09:20:50.020+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-06-10T09:20:50.076+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO SparkContext: Successfully stopped SparkContext
+[2026-06-10T09:20:50.076+0000] {spark_submit.py:571} INFO - Traceback (most recent call last):
+[2026-06-10T09:20:50.077+0000] {spark_submit.py:571} INFO - File "/opt/***/spark_jobs/transform_news.py", line 416, in <module>
+[2026-06-10T09:20:50.078+0000] {spark_submit.py:571} INFO - main()
+[2026-06-10T09:20:50.079+0000] {spark_submit.py:571} INFO - File "/opt/***/spark_jobs/transform_news.py", line 377, in main
+[2026-06-10T09:20:50.080+0000] {spark_submit.py:571} INFO - spark = create_spark_session()
+[2026-06-10T09:20:50.080+0000] {spark_submit.py:571} INFO - ^^^^^^^^^^^^^^^^^^^^^^
+[2026-06-10T09:20:50.081+0000] {spark_submit.py:571} INFO - File "/opt/***/spark_jobs/transform_news.py", line 114, in create_spark_session
+[2026-06-10T09:20:50.081+0000] {spark_submit.py:571} INFO - return builder.getOrCreate()
+[2026-06-10T09:20:50.082+0000] {spark_submit.py:571} INFO - ^^^^^^^^^^^^^^^^^^^^^
+[2026-06-10T09:20:50.082+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py", line 497, in getOrCreate
+[2026-06-10T09:20:50.082+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/pyspark.zip/pyspark/context.py", line 515, in getOrCreate
+[2026-06-10T09:20:50.083+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/pyspark.zip/pyspark/context.py", line 203, in __init__
+[2026-06-10T09:20:50.083+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/pyspark.zip/pyspark/context.py", line 296, in _do_init
+[2026-06-10T09:20:50.083+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/pyspark.zip/pyspark/context.py", line 421, in _initialize_context
+[2026-06-10T09:20:50.084+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1587, in __call__
+[2026-06-10T09:20:50.084+0000] {spark_submit.py:571} INFO - File "/home/***/.local/lib/python3.11/site-packages/pyspark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-06-10T09:20:50.085+0000] {spark_submit.py:571} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.
+[2026-06-10T09:20:50.085+0000] {spark_submit.py:571} INFO - : org.apache.spark.SparkException: Could not parse Master URL: 'spark-master:7077'
+[2026-06-10T09:20:50.085+0000] {spark_submit.py:571} INFO - at org.apache.spark.SparkContext$.org$apache$spark$SparkContext$$createTaskScheduler(SparkContext.scala:3199)
+[2026-06-10T09:20:50.086+0000] {spark_submit.py:571} INFO - at org.apache.spark.SparkContext.<init>(SparkContext.scala:582)
+[2026-06-10T09:20:50.086+0000] {spark_submit.py:571} INFO - at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+[2026-06-10T09:20:50.086+0000] {spark_submit.py:571} INFO - at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+[2026-06-10T09:20:50.086+0000] {spark_submit.py:571} INFO - at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+[2026-06-10T09:20:50.086+0000] {spark_submit.py:571} INFO - at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+[2026-06-10T09:20:50.087+0000] {spark_submit.py:571} INFO - at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+[2026-06-10T09:20:50.087+0000] {spark_submit.py:571} INFO - at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+[2026-06-10T09:20:50.087+0000] {spark_submit.py:571} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+[2026-06-10T09:20:50.087+0000] {spark_submit.py:571} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-06-10T09:20:50.088+0000] {spark_submit.py:571} INFO - at py4j.Gateway.invoke(Gateway.java:238)
+[2026-06-10T09:20:50.088+0000] {spark_submit.py:571} INFO - at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+[2026-06-10T09:20:50.088+0000] {spark_submit.py:571} INFO - at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+[2026-06-10T09:20:50.088+0000] {spark_submit.py:571} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-06-10T09:20:50.089+0000] {spark_submit.py:571} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-06-10T09:20:50.089+0000] {spark_submit.py:571} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-06-10T09:20:50.089+0000] {spark_submit.py:571} INFO - 
+[2026-06-10T09:20:50.110+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO ShutdownHookManager: Shutdown hook called
+[2026-06-10T09:20:50.111+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO ShutdownHookManager: Deleting directory /tmp/spark-a85eaeb0-749c-49ff-b526-549140be743c
+[2026-06-10T09:20:50.115+0000] {spark_submit.py:571} INFO - 26/06/10 09:20:50 INFO ShutdownHookManager: Deleting directory /tmp/spark-f66a29e2-c882-4a8a-8f1d-f76b6a2521a7
+[2026-06-10T09:20:50.154+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 428, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 174, in execute
+    self._hook.submit(self._application)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 502, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master spark-master:7077 --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000 --conf spark.hadoop.fs.s3a.access.key=minioadmin --conf spark.hadoop.fs.s3a.secret.key=****** --conf spark.hadoop.fs.s3a.path.style.access=true --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 --name arrow-spark /opt/***/spark_jobs/transform_news.py --date 2026-06-09 --raw-bucket news-raw --curated-bucket news-curated. Error code is: 1.
+[2026-06-10T09:20:50.156+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=indonesian_news_pipeline, task_id=spark_transform, execution_date=20260609T020000, start_date=20260610T092046, end_date=20260610T092050
+[2026-06-10T09:20:50.194+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 102 for task spark_transform (Cannot execute: spark-submit --master spark-master:7077 --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000 --conf spark.hadoop.fs.s3a.access.key=minioadmin --conf spark.hadoop.fs.s3a.secret.key=****** --conf spark.hadoop.fs.s3a.path.style.access=true --conf spark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 --name arrow-spark /opt/***/spark_jobs/transform_news.py --date 2026-06-09 --raw-bucket news-raw --curated-bucket news-curated. Error code is: 1.; 726)
+[2026-06-10T09:20:50.216+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-06-10T09:20:50.234+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

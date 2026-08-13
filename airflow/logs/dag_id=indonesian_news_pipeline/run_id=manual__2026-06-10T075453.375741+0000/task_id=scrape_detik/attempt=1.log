@@ -1,0 +1,28 @@
+[2026-06-10T08:24:41.576+0000] {logging_mixin.py:188} INFO - Changing /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik permission to 509
+[2026-06-10T08:24:41.577+0000] {logging_mixin.py:188} INFO - Failed to change /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik permission to 509: [Errno 1] Operation not permitted: '/opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik'
+[2026-06-10T08:24:41.634+0000] {logging_mixin.py:188} INFO - Changing /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik permission to 509
+[2026-06-10T08:24:41.650+0000] {logging_mixin.py:188} INFO - Failed to change /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik permission to 509: [Errno 1] Operation not permitted: '/opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik'
+[2026-06-10T08:24:41.679+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: indonesian_news_pipeline.scrape_detik manual__2026-06-10T07:54:53.375741+00:00 [queued]>
+[2026-06-10T08:24:41.684+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: indonesian_news_pipeline.scrape_detik manual__2026-06-10T07:54:53.375741+00:00 [queued]>
+[2026-06-10T08:24:41.684+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-06-10T08:24:41.744+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): scrape_detik> on 2026-06-10 07:54:53.375741+00:00
+[2026-06-10T08:24:41.749+0000] {standard_task_runner.py:60} INFO - Started process 709 to run task
+[2026-06-10T08:24:41.751+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'indonesian_news_pipeline', 'scrape_detik', 'manual__2026-06-10T07:54:53.375741+00:00', '--job-id', '79', '--raw', '--subdir', 'DAGS_FOLDER/scrape_news_dag.py', '--cfg-path', '/tmp/tmpnhvnp55e']
+[2026-06-10T08:24:41.753+0000] {standard_task_runner.py:88} INFO - Job 79: Subtask scrape_detik
+[2026-06-10T08:24:41.845+0000] {logging_mixin.py:188} INFO - Changing /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik permission to 509
+[2026-06-10T08:24:41.846+0000] {logging_mixin.py:188} INFO - Failed to change /opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik permission to 509: [Errno 1] Operation not permitted: '/opt/***/logs/dag_id=indonesian_news_pipeline/run_id=manual__2026-06-10T07:54:53.375741+00:00/task_id=scrape_detik'
+[2026-06-10T08:24:41.854+0000] {task_command.py:423} INFO - Running <TaskInstance: indonesian_news_pipeline.scrape_detik manual__2026-06-10T07:54:53.375741+00:00 [running]> on host 6d31bd7a4262
+[2026-06-10T08:24:41.992+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-team' AIRFLOW_CTX_DAG_ID='indonesian_news_pipeline' AIRFLOW_CTX_TASK_ID='scrape_detik' AIRFLOW_CTX_EXECUTION_DATE='2026-06-10T07:54:53.375741+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-10T07:54:53.375741+00:00'
+[2026-06-10T08:24:41.994+0000] {scrape_news_dag.py:101} INFO - Starting detik scrape for date 2026-06-10
+[2026-06-10T08:24:41.995+0000] {base_scraper.py:210} INFO - Starting scrape for detik
+[2026-06-10T08:24:45.358+0000] {detik.py:99} INFO -   news: found 67 URLs
+[2026-06-10T08:24:46.997+0000] {detik.py:99} INFO -   finance: found 67 URLs
+[2026-06-10T08:24:49.257+0000] {detik.py:99} INFO -   tech: found 0 URLs
+[2026-06-10T08:24:49.258+0000] {base_scraper.py:212} INFO - Found 116 URLs to scrape
+[2026-06-10T08:29:27.684+0000] {base_scraper.py:226} INFO - Scrape complete: 103/116 articles collected
+[2026-06-10T08:29:28.002+0000] {storage.py:144} INFO - Uploaded 103 JSONL records to s3a://news-raw/raw/detik/2026-06-10/batch_001.jsonl
+[2026-06-10T08:29:28.002+0000] {scrape_news_dag.py:134} INFO - Scrape complete: {'source': 'detik', 'count': 103, 'path': 's3a://news-raw/raw/detik/2026-06-10/batch_001.jsonl', 'date': '2026-06-10'}
+[2026-06-10T08:29:28.007+0000] {python.py:201} INFO - Done. Returned value was: {'source': 'detik', 'count': 103, 'path': 's3a://news-raw/raw/detik/2026-06-10/batch_001.jsonl', 'date': '2026-06-10'}
+[2026-06-10T08:29:28.205+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=indonesian_news_pipeline, task_id=scrape_detik, execution_date=20260610T075453, start_date=20260610T082441, end_date=20260610T082928
+[2026-06-10T08:29:28.307+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-06-10T08:29:28.330+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,292 @@
+version: "3.8"
+
+# ─────────────────────────────────────────────────────────────────────
+# What this file does:
+#   Defines every service (container) needed for the full pipeline.
+#   Docker Compose reads this and starts them all with one command:
+#     docker compose up -d
+#
+# Services overview:
+#   postgres       → Airflow's metadata database (stores DAG runs, task state)
+#   redis          → Airflow's task queue broker (CeleryExecutor uses this)
+#   airflow-init   → One-time setup: creates DB tables + admin user
+#   airflow-webserver → Airflow UI at http://localhost:8080
+#   airflow-scheduler → Reads DAG files, triggers tasks on schedule
+#   airflow-worker → Actually executes tasks (CeleryExecutor)
+#   minio          → Local S3-compatible object store (data lake)
+#   minio-init     → One-time bucket creation inside MinIO
+#   spark-master   → Spark cluster master node
+#   spark-worker   → Spark cluster worker node (runs actual compute)
+#   api            → FastAPI backend (reads from MinIO/Postgres)
+# ─────────────────────────────────────────────────────────────────────
+
+x-airflow-common: &airflow-common
+  # All Airflow services share this base config block.
+  # The & creates a YAML anchor; services reference it with <<: *airflow-common
+  build:
+    context: ./airflow
+    dockerfile: Dockerfile
+  image: data-pipeline-airflow:2.8.1
+  environment:
+    &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+    # CeleryExecutor: tasks are pushed to a Redis queue, workers pick them up.
+    # This enables parallel task execution across multiple worker containers.
+    # Alternative: LocalExecutor (simpler, single machine, no Redis needed)
+
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    # SQLAlchemy connection string format: dialect+driver://user:pass@host/dbname
+
+    AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres/airflow
+    AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
+    # Redis URL format: redis://:password@host:port/db_number
+    # db_number 0 = first logical database in Redis
+
+    AIRFLOW__CORE__FERNET_KEY: "46BKJoQYlPPOexq0OhDZnIlNepKFf87WFwLt0nFJMmU="
+    # Fernet key: used to encrypt sensitive values (passwords, connection strings)
+    # stored in the Airflow metadata DB. Generate your own for production:
+    #   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    # New DAGs start paused. You manually unpause them in the UI.
+    # Prevents accidental runs right after deployment.
+
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__API__AUTH_BACKENDS: "airflow.api.auth.backend.basic_auth"
+
+    # MinIO connection passed as env vars so our DAGs can read them
+    MINIO_ENDPOINT: minio:9000
+    MINIO_ACCESS_KEY: minioadmin
+    MINIO_SECRET_KEY: minioadmin123
+    MINIO_BUCKET_RAW: news-raw
+    MINIO_BUCKET_CURATED: news-curated
+
+    PYTHONPATH: /opt/airflow/scrapers
+    # Adds our scrapers/ folder to Python's import path so DAGs can do:
+    #   from sources.detik import DetikScraper
+
+    AIRFLOW_CONN_SPARK_DEFAULT: '{"conn_type": "spark", "host": "spark-master", "port": 7077, "extra": {"master": "spark://spark-master:7077"}}'
+    # "extra.master" takes full precedence over host:port concatenation in the provider.
+    # Without it, the provider builds "spark-master:7077" (missing the spark:// scheme)
+    # which Spark rejects with "Could not parse Master URL".
+
+
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    # Mount our local dags/ folder into the container.
+    # Changes to DAG files are picked up without restarting.
+    - ./airflow/logs:/opt/airflow/logs
+    - ./airflow/plugins:/opt/airflow/plugins
+    - ./scrapers:/opt/airflow/scrapers
+    # Mount scrapers so Airflow workers can import them
+    - ./spark_jobs:/opt/airflow/spark_jobs
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on:
+    &airflow-common-depends-on
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  # ── Infrastructure ──────────────────────────────────────────────────
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Named volume: data persists across container restarts
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
+  redis:
+    image: redis:7.2-bookworm
+    expose:
+      - 6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 30s
+      retries: 50
+      start_period: 30s
+    restart: always
+
+  # ── MinIO (Data Lake) ────────────────────────────────────────────────
+
+  minio:
+    image: minio/minio:latest
+    ports:
+      - "9000:9000"   # S3 API endpoint (used by Spark, our scrapers, FastAPI)
+      - "9001:9001"   # MinIO web console UI
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    restart: always
+
+  minio-init:
+    # One-shot container: creates our buckets then exits.
+    # depends_on ensures MinIO is healthy before this runs.
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set local http://minio:9000 minioadmin minioadmin123;
+      /usr/bin/mc mb --ignore-existing local/news-raw;
+      /usr/bin/mc mb --ignore-existing local/news-curated;
+      /usr/bin/mc mb --ignore-existing local/news-checkpoints;
+      echo 'Buckets created';
+      "
+
+  # ── Spark ────────────────────────────────────────────────────────────
+
+  spark-master:
+    image: apache/spark:3.5.1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    ports:
+      - "8181:8080"   # Spark Master UI (we use 8181 to avoid clash with Airflow)
+      - "7077:7077"   # Spark cluster communication port
+    volumes:
+      - ./spark_jobs:/opt/spark_jobs
+
+  spark-worker:
+    image: apache/spark:3.5.1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+      - SPARK_WORKER_MEMORY=2G
+      - SPARK_WORKER_CORES=2
+    volumes:
+      - ./spark_jobs:/opt/spark_jobs
+    depends_on:
+      - spark-master
+
+  # ── Airflow ──────────────────────────────────────────────────────────
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/airflow/logs /opt/airflow/dags /opt/airflow/plugins
+        airflow db init
+        airflow users create \
+          --username admin \
+          --firstname Admin \
+          --lastname User \
+          --role Admin \
+          --email admin@example.com \
+          --password admin
+        echo "Airflow initialized"
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_UPGRADE: "true"
+    user: "${AIRFLOW_UID:-50000}:0"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    # The scheduler does NOT run tasks. It reads your DAG files,
+    # checks if any runs are due, and pushes tasks onto the Redis queue.
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-worker:
+    <<: *airflow-common
+    command: celery worker
+    # The worker listens to the Redis queue and runs tasks.
+    # You can scale this: docker compose up --scale airflow-worker=3
+    environment:
+      <<: *airflow-common-env
+      DUMB_INIT_SETSID: "0"
+    restart: always
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  # ── Frontend (React + Vite) ──────────────────────────────────────────
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+    restart: always
+
+  # ── FastAPI ──────────────────────────────────────────────────────────
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin123
+      MINIO_BUCKET_CURATED: news-curated
+    volumes:
+      - ./api:/app
+    depends_on:
+      - minio
+    restart: always
+
+volumes:
+  postgres_data:
+  minio_data:
+  # Named volumes are managed by Docker.
+  # Data persists even when containers are removed.
+  # To fully reset: docker compose down -v  (the -v flag removes volumes)
